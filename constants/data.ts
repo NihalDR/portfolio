@@ -1,12 +1,11 @@
-
-import { Project, Experience, SkillCategory, Achievement, Certificate, Patent } from '../types';
+import { Project, Experience, SkillCategory, Achievement, Certificate, Patent, ResearchPaper } from '../types';
 
 export const PERSONAL_INFO = {
   name: "Nihal D R",
   title: "AI & Data Science Engineer",
   bio: "Computer Science student specializing in Artificial Intelligence and Data Science, building practical, data-driven solutions using machine learning and modern web technologies.",
   profileImage: "https://i.postimg.cc/g2pk5Rdf/image.png",
-  resumeUrl: "resume.pdf",
+  resumeUrl: "https://drive.google.com/file/d/1nkEbB2ozscgywqDE09WKNawjS2cyy8a8/view?usp=sharing",
   education: {
     degree: "Bachelor of Engineering – Artificial Intelligence & Data Science",
     institution: "CMR Institute of Technology, Bangalore",
@@ -49,6 +48,18 @@ export const PATENTS: Patent[] = [
     description: "Bio-electrochemical cell innovation focused on sustainable energy generation using organic matter.",
     status: "Patent Filed",
     impact: "Increased energy transfer efficiency by 15% through optimized bio-electrochemical interactions."
+  }
+];
+
+export const RESEARCH_PAPERS: ResearchPaper[] = [
+  {
+    id: "pub1",
+    title: "Multi-Modal Trust-Risk Fusion Framework",
+    venue: "IEEE Xplore",
+    status: "Published",
+    description: "Proposed a multi-modal trust-risk fusion framework combining SBERT, stylometry, and GraphSAGE for detecting AI-generated plagiarism and citation manipulation.",
+    methods: ["SBERT", "Stylometry", "GraphSAGE", "Trust-Risk Fusion"],
+    application: "Detecting AI-generated plagiarism and citation manipulation"
   }
 ];
 
@@ -131,6 +142,9 @@ export const PROJECTS: Project[] = [
     tech: ["Flutter", "Dart", "Kotlin", "Firebase", "GitHub Actions", "CI/CD"],
     features: ["Alarm History", "Debugging and Testing Workflows", "Shared Alarms", "Calendar Integration", "Companion App Synchronization", "CI/CD Automation"],
     image: "https://picsum.photos/800/600?random=7",
+    category: "Open Source",
+    context: "GSoC 2026 · CCExtractor",
+    featured: true,
     github: "https://github.com/NihalDR/ultimate_alarm_clock"
   },
   {
@@ -140,6 +154,9 @@ export const PROJECTS: Project[] = [
     tech: ["TypeScript", "TailwindCSS", "Supabase", "React"],
     features: ["Personalized UX", "Seamless Data Flow", "Responsive Interface", "Cloud-hosted Backend"],
     image: "https://picsum.photos/800/600?random=1",
+    category: "Full Stack",
+    context: "3rd Place · Think-Build Expo",
+    featured: true,
     github: "https://github.com/NihalDR/Lingam_Aabharanam",
     demo: "https://lingamaabharanam.netlify.app/"
   },
@@ -150,6 +167,8 @@ export const PROJECTS: Project[] = [
     tech: ["Gemini API", "TypeScript", "Tailwind CSS", "React"],
     features: ["Real-time Responses", "Structured Data Preprocessing", "Interactive UI"],
     image: "https://picsum.photos/800/600?random=3",
+    category: "AI & ML",
+    context: "Generative AI Web App",
     github: "https://github.com/NihalDR/college-chatbot",
     demo: "https://nihaldr.github.io/college-chatbot/"
   },
@@ -160,6 +179,8 @@ export const PROJECTS: Project[] = [
     tech: ["YOLOv8", "DeepFace", "TensorFlow", "OpenCV", "Python"],
     features: ["Bilingual UI Support", "Real-time Tracking", "Region of Interest (ROI) Analysis", "CSV-based Attendance Logging", "Frame Skipping Optimization"],
     image: "https://picsum.photos/800/600?random=6",
+    category: "AI & ML",
+    context: "Computer Vision System",
     github: "https://github.com/NihalDR/Attendence_ms"
   },
   {
@@ -168,7 +189,9 @@ export const PROJECTS: Project[] = [
     description: "Automated timetable generation system using constraint-based DSA methods and Flask backend.",
     tech: ["Python", "Flask", "DSA", "JavaScript"],
     features: ["Backtracking Algorithms", "Conflict-free Generation", "Multi-branch Support"],
-    image: "https://picsum.photos/800/600?random=5"
+    image: "https://picsum.photos/800/600?random=5",
+    category: "Full Stack",
+    context: "Algorithms & Scheduling"
   },
   {
     id: "p4",
@@ -177,6 +200,8 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "Scikit-learn", "Pandas", "Matplotlib"],
     features: ["Predictive Modeling", "Feature Engineering", "Data Visualization"],
     image: "https://picsum.photos/800/600?random=4",
+    category: "AI & ML",
+    context: "Supervised ML Pipeline",
     github: "https://github.com/NihalDR/Student-Performance-Predictor",
     demo: "https://nihaldr.github.io/Student-Performance-Predictor/"
   }

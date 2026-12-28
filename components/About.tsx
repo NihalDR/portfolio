@@ -1,93 +1,95 @@
-
 import React from 'react';
-import { motion } from 'framer-motion';
-import { GraduationCap, MapPin, Calendar, Award } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants/data';
+import EditorialHeader from './EditorialHeader';
+
+const PERSONAL_FACTS = [
+  { label: 'Currently Exploring', value: 'Multi-modal AI & Trust-Risk Systems' },
+  { label: 'Building', value: 'Open-Source Software & Practical ML Products' },
+  { label: 'Interested In', value: 'Human-Centered AI, Systems & Research' },
+  { label: 'Education', value: `${PERSONAL_INFO.education.institution} (${PERSONAL_INFO.education.graduation})` },
+] as const;
 
 const About: React.FC = () => {
   return (
-    <section id="about" className="py-10">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
-            <div>
-              <h2 className="text-blue-500 font-heading font-medium tracking-widest uppercase mb-4">
-                Personal Profile
-              </h2>
-              <h3 className="text-4xl md:text-5xl font-heading font-bold mb-6">
-                Passionate about <span className="text-blue-400">solving</span> real-world problems.
-              </h3>
-              <p className="text-lg text-white/60 leading-relaxed">
-                I am a highly motivated technologist with strong foundations in machine learning, data science, and full-stack development. My drive stems from a curiosity to understand the underlying mechanics of complex systems and a passion for creating data-driven solutions.
+    <section id="about" className="py-10 sm:py-14 lg:py-16">
+      <div className="mx-auto max-w-content px-4 sm:px-8">
+        <EditorialHeader
+          index="01"
+          label="About"
+          title="The story behind the work."
+        />
+
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Editorial Narrative */}
+          <div className="lg:col-span-6">
+            <div className="max-w-[760px] space-y-6 text-[1.0625rem] leading-[1.85] text-ink-soft sm:text-[1.125rem]">
+              <p>
+                I started building software out of simple curiosity — wanting to understand
+                how complex systems actually work beneath the surface, and how code can turn
+                an abstract idea into something useful.
               </p>
-              <p className="mt-4 text-lg text-white/60 leading-relaxed">
-                Beyond my core curriculum, I actively participate in competitive programming and hackathons, constantly pushing my limits to learn and implement the latest advancements in AI and web technologies.
+              <p>
+                Today, as a Computer Science student specializing in Artificial Intelligence
+                and Data Science at CMR Institute of Technology, I divide my time between
+                research, open-source engineering, and full-stack product development.
+              </p>
+              <p>
+                Whether contributing to Ultimate Alarm Clock during Google Summer of Code
+                2026 with CCExtractor, filing a patent for an organic bio-electrochemical
+                cell, or publishing multi-modal AI research on IEEE Xplore, the thread is
+                always the same: understand the problem deeply, design with discipline, and
+                build work that lasts.
               </p>
             </div>
 
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-4 text-white/70">
-                <div className="w-12 h-12 flex items-center justify-center glass rounded-xl border border-white/5">
-                  <MapPin className="text-blue-400" />
-                </div>
-                <div>
-                  <div className="text-xs uppercase text-white/30 font-bold">Location</div>
-                  <div>Bangalore, India</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 text-white/70">
-                <div className="w-12 h-12 flex items-center justify-center glass rounded-xl border border-white/5">
-                  <Calendar className="text-purple-400" />
-                </div>
-                <div>
-                  <div className="text-xs uppercase text-white/30 font-bold">Academic Status</div>
-                  <div>Final Year Student (Expected 2027)</div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            {/* Slightly rotated Manifesto Card (used sparingly per design.md) */}
+            <blockquote className="mt-8 border-4 border-ink bg-paper p-6 shadow-bp sm:-rotate-1 sm:p-7">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-accent">
+                Working Principle
+              </p>
+              <p className="mt-3 font-display text-2xl font-bold leading-snug tracking-[-0.015em] text-ink sm:text-[1.75rem]">
+                “The final result matters. The reasoning, structure, and craftsmanship behind it matter more.”
+              </p>
+            </blockquote>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="glass p-8 md:p-12 rounded-[40px] border border-white/10 relative overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 blur-3xl"></div>
-            <div className="relative z-10">
-              <div className="w-16 h-16 bg-blue-600/20 flex items-center justify-center rounded-2xl mb-8">
-                <GraduationCap size={32} className="text-blue-400" />
+          {/* Right: Portrait Frame + Editorial Facts */}
+          <div className="space-y-8 lg:col-span-6">
+            <figure className="bp-card-layered p-3 sm:p-4">
+              <div className="aspect-[4/3.6] overflow-hidden border-4 border-ink bg-layer">
+                <img
+                  src={PERSONAL_INFO.profileImage}
+                  alt={PERSONAL_INFO.name}
+                  width={560}
+                  height={504}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
-              <h4 className="text-3xl font-heading font-bold mb-2">Education</h4>
-              <p className="text-blue-400 font-medium mb-6">{PERSONAL_INFO.education.degree}</p>
-              
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="mt-1.5 w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_8px_#3b82f6]"></div>
-                  <div>
-                    <p className="font-bold text-lg">{PERSONAL_INFO.education.institution}</p>
-                    <p className="text-white/50">Bangalore, Karnataka</p>
-                  </div>
+              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-ink-soft">
+                <span translate="no">{PERSONAL_INFO.name}</span>
+                <span className="tabular-nums text-ink">
+                  CGPA {PERSONAL_INFO.education.cgpa}
+                </span>
+              </figcaption>
+            </figure>
+
+            <dl className="border-4 border-ink bg-paper">
+              {PERSONAL_FACTS.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="border-b-4 border-ink px-6 py-4 last:border-b-0"
+                >
+                  <dt className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-accent">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-[0.98rem] font-bold text-ink">
+                    {fact.value}
+                  </dd>
                 </div>
-                
-                <div className="grid grid-cols-2 gap-4 mt-8">
-                  <div className="glass p-4 rounded-2xl border border-white/5">
-                    <p className="text-white/30 text-xs uppercase font-bold tracking-widest mb-1">CGPA</p>
-                    <p className="text-2xl font-bold text-white">{PERSONAL_INFO.education.cgpa}</p>
-                  </div>
-                  <div className="glass p-4 rounded-2xl border border-white/5">
-                    <p className="text-white/30 text-xs uppercase font-bold tracking-widest mb-1">Graduation</p>
-                    <p className="text-2xl font-bold text-white">{PERSONAL_INFO.education.graduation}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </section>

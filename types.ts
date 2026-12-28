@@ -1,3 +1,4 @@
+export type ProjectCategory = 'Open Source' | 'AI & ML' | 'Full Stack';
 
 export interface Project {
   id: string;
@@ -6,6 +7,9 @@ export interface Project {
   tech: string[];
   features: string[];
   image: string;
+  category?: ProjectCategory;
+  context?: string;
+  featured?: boolean;
   github?: string;
   demo?: string;
 }
@@ -43,4 +47,15 @@ export interface Patent {
   description: string;
   status: string;
   impact: string;
+}
+
+export interface ResearchPaper {
+  id: string;
+  title: string;
+  venue: string;
+  status: string;
+  description: string;
+  methods: string[];
+  application: string;
+  link?: string;
 }
