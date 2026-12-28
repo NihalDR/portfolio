@@ -1,148 +1,155 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Terminal, ExternalLink, ChevronRight, Activity } from 'lucide-react';
-import { PERSONAL_INFO } from '../constants/data';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { PATENTS, PERSONAL_INFO, PROJECTS, RESEARCH_PAPERS } from '../constants/data';
 
 const Hero: React.FC = () => {
-  const scrollToSection = (e: React.MouseEvent, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
+  const leadProject = PROJECTS[0];
+  const patent = PATENTS[0];
+  const paper = RESEARCH_PAPERS[0];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background elements */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/5 blur-[120px] rounded-full"></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 w-full flex flex-col md:flex-row items-center gap-12 z-10">
-        <div className="flex-1 text-center md:text-left">
+    <section
+      id="top"
+      className="pt-[108px] pb-12 sm:pt-[124px] sm:pb-16 lg:pt-[136px] lg:pb-16"
+    >
+      <div className="mx-auto max-w-content px-4 sm:px-8">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* 40% Editorial Content */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="lg:col-span-5"
           >
-            <h2 className="text-blue-500 font-heading font-medium tracking-widest uppercase mb-4 text-lg">
-              Welcome to the Future
-            </h2>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold mb-6 leading-tight tracking-tighter">
-              I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400">{PERSONAL_INFO.name}</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-white/60 mb-8 max-w-2xl font-light">
-              {PERSONAL_INFO.title}
-            </p>
-            <p className="text-white/40 mb-10 max-w-xl leading-relaxed">
-              {PERSONAL_INFO.bio}
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
-              <button 
-                onClick={(e) => scrollToSection(e, 'projects')}
-                className="group relative px-8 py-4 bg-white text-black font-bold rounded-full overflow-hidden transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                  View Projects <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                </span>
-              </button>
-              <button 
-                onClick={(e) => scrollToSection(e, 'contact')}
-                className="px-8 py-4 glass border border-white/10 text-white font-bold rounded-full hover:bg-white/5 transition-all"
-              >
-                Contact Me
-              </button>
+            <div className="mb-5 flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-accent sm:mb-6">
+              <span aria-hidden="true" className="inline-block h-3 w-3 bg-accent" />
+              <span>Archive · Vol. 2026</span>
             </div>
 
-            <div className="mt-12 flex items-center justify-center md:justify-start gap-6">
-              <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" className="p-3 glass rounded-xl text-white/50 hover:text-blue-400 transition-all hover:scale-110">
-                <Linkedin size={24} />
+            <h1 className="font-display text-[2.65rem] font-bold leading-[0.92] tracking-[-0.035em] text-ink sm:text-[4.25rem] lg:text-[4.75rem] xl:text-[5.2rem]">
+              BUILDING
+              <br />
+              IDEAS INTO
+              <br />
+              REALITY.
+            </h1>
+
+            <p className="mt-6 max-w-[40ch] text-[1rem] leading-[1.75] text-ink-soft sm:mt-8 sm:text-[1.1rem]">
+              AI &amp; Data Science engineer and software builder focused on intelligent
+              systems, open-source engineering, and practical research from Bangalore.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
+              <a href="#projects" className="bp-btn-primary w-full sm:w-auto">
+                <span>View Projects</span>
+                <ArrowDownRight size={16} strokeWidth={2.5} aria-hidden="true" />
               </a>
-              <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer" className="p-3 glass rounded-xl text-white/50 hover:text-white transition-all hover:scale-110">
-                <Github size={24} />
-              </a>
-              <a href={PERSONAL_INFO.socials.leetcode} target="_blank" rel="noopener noreferrer" className="p-3 glass rounded-xl text-white/50 hover:text-orange-400 transition-all hover:scale-110 font-bold">
-                L
+              <a href="#contact" className="bp-btn-secondary w-full sm:w-auto">
+                Get in Touch
               </a>
             </div>
           </motion.div>
-        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex-1 relative max-w-md"
-        >
-          {/* Futuristic Square Mask Frame */}
-          <div className="relative z-10 p-2 group">
-            {/* Corner Brackets */}
-            <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-blue-500 z-20 transition-all group-hover:scale-110"></div>
-            <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-blue-500 z-20 transition-all group-hover:scale-110"></div>
-            <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-blue-500 z-20 transition-all group-hover:scale-110"></div>
-            <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-blue-500 z-20 transition-all group-hover:scale-110"></div>
+          {/* 60% Architectural Blueprint Working Board — direct deep links */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1, ease: 'easeOut' }}
+            className="lg:col-span-7"
+          >
+            <div className="bp-card-layered overflow-hidden">
+              {/* Sheet header strip */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-ink bg-layer px-4 py-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink sm:px-5 sm:tracking-[0.16em]">
+                <span>Sheet 01 — Working Index</span>
+                <span translate="no">{PERSONAL_INFO.name}</span>
+              </div>
 
-            <div className="aspect-square glass border border-white/10 overflow-hidden shadow-2xl relative">
-              <img 
-                src={PERSONAL_INFO.profileImage} 
-                alt={PERSONAL_INFO.name} 
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
-              />
-              {/* Scanline Effect */}
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-500/10 to-transparent h-1/2 w-full animate-[scan_4s_linear_infinite] pointer-events-none"></div>
-            </div>
+              {/* Inner drafting grid board */}
+              <div className="bp-mini-grid p-4 sm:p-6 lg:p-7">
+                <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+                  {/* Primary Featured Work Block → #projects */}
+                  <a
+                    href="#projects"
+                    className="group flex flex-col justify-between border-4 border-ink bg-paper p-4 transition-colors hover:bg-ink hover:text-paper sm:col-span-2 sm:p-5"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="border-2 border-ink bg-accent px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white group-hover:border-paper">
+                        GSoC 2026
+                      </span>
+                      <ArrowUpRight size={20} strokeWidth={2.5} aria-hidden="true" className="shrink-0" />
+                    </div>
+                    <div className="mt-4 sm:mt-5">
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-muted group-hover:text-paper/70">
+                        Featured Open Source · CCExtractor
+                      </p>
+                      <h2 className="mt-1.5 font-display text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
+                        {leadProject.title}
+                      </h2>
+                      <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-ink-soft group-hover:text-paper/85">
+                        {leadProject.description}
+                      </p>
+                    </div>
+                  </a>
 
-            {/* Stats Overlay */}
-            <div className="absolute -bottom-8 -right-8 glass p-5 rounded-2xl border border-white/10 shadow-2xl max-w-[180px] z-30 transition-transform hover:-translate-y-2">
-              <div className="text-blue-400 font-bold text-3xl font-heading tracking-tighter">Google</div>
-              <div className="text-white/40 text-[10px] uppercase font-bold tracking-[0.2em]">Student Ambassador</div>
-            </div>
+                  {/* Patent Filed Block → #patent-aloecharge */}
+                  <a
+                    href="#patent-aloecharge"
+                    className="group flex flex-col justify-between border-4 border-ink bg-paper p-4 transition-colors hover:bg-ink hover:text-paper sm:p-5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-accent">
+                        Patent Filed
+                      </span>
+                      <span className="tabular-nums font-sans text-xs font-extrabold">+15% η</span>
+                    </div>
+                    <div className="mt-3 sm:mt-4">
+                      <h3 className="font-display text-xl font-bold tracking-[-0.015em]">
+                        {patent.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft group-hover:text-paper/80">
+                        Bio-electrochemical cell innovation for sustainable organic energy.
+                      </p>
+                    </div>
+                  </a>
 
-            <div className="absolute -top-8 -left-8 glass p-4 rounded-2xl border border-white/10 shadow-2xl z-30 transition-transform hover:translate-y-2">
-              <div className="text-purple-400 font-bold text-lg flex items-center gap-2">
-                <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
-                </span>
-                <Terminal size={18} /> GSoC 2026
+                  {/* IEEE Xplore Paper Block → #paper-trust-risk */}
+                  <a
+                    href="#paper-trust-risk"
+                    className="group flex flex-col justify-between border-4 border-ink bg-paper p-4 transition-colors hover:bg-ink hover:text-paper sm:p-5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-accent">
+                        Published
+                      </span>
+                      <span translate="no" className="text-[11px] font-extrabold uppercase tracking-[0.08em]">
+                        IEEE Xplore
+                      </span>
+                    </div>
+                    <div className="mt-3 sm:mt-4">
+                      <h3 className="font-display text-xl font-bold leading-snug tracking-[-0.015em]">
+                        {paper.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft group-hover:text-paper/80">
+                        SBERT, stylometry &amp; GraphSAGE for AI-plagiarism detection.
+                      </p>
+                    </div>
+                  </a>
+                </div>
+
+                {/* Spec footer bar → #about */}
+                <a
+                  href="#about"
+                  className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t-4 border-ink pt-4 text-xs font-bold uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-accent"
+                >
+                  <span>B.E. AI &amp; DS · CMRIT ({PERSONAL_INFO.education.graduation})</span>
+                  <span className="tabular-nums text-ink">CGPA {PERSONAL_INFO.education.cgpa}</span>
+                </a>
               </div>
             </div>
-          </div>
-
-          {/* Animated rings */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] -z-10 opacity-30">
-            <motion.div 
-              animate={{ rotate: 360 }}
-              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 border-[1px] border-dashed border-blue-500/20 rounded-full"
-            ></motion.div>
-            <motion.div 
-              animate={{ rotate: -360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 border-[1px] border-blue-500/10 rounded-full scale-110"
-            ></motion.div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
-      {/* Use dangerouslySetInnerHTML for style tag to prevent JSX parser from misinterpreting CSS braces as JS blocks */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        @keyframes scan {
-          0% { transform: translateY(-100%); }
-          100% { transform: translateY(200%); }
-        }
-      ` }} />
     </section>
   );
 };

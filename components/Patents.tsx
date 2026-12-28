@@ -1,88 +1,248 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Zap, Sparkles, Activity } from 'lucide-react';
-import { PATENTS } from '../constants/data';
+import { ArrowUpRight } from 'lucide-react';
+import { PATENTS, RESEARCH_PAPERS } from '../constants/data';
+import EditorialHeader from './EditorialHeader';
 
 const Patents: React.FC = () => {
   return (
-    <section id="patents" className="py-10 bg-[#080808]/50 border-y border-white/5 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-blue-600/5 blur-[120px] rounded-full pointer-events-none"></div>
+    <section id="patents" className="py-10 sm:py-14 lg:py-16">
+      <div className="mx-auto max-w-content px-4 sm:px-8">
+        <EditorialHeader
+          index="06"
+          label="Research & Intellectual Property"
+          title="Patents & Research Papers"
+          description="Applied engineering research spanning sustainable bio-electrochemical energy cells and multi-modal AI content integrity."
+        />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div>
-            <h2 className="text-blue-500 font-heading font-medium tracking-widest uppercase mb-4">
-              Intellectual Property
-            </h2>
-            <h3 className="text-4xl md:text-5xl font-heading font-bold">
-              Research & <span className="text-blue-400">Patents</span>
-            </h3>
-          </div>
-        </div>
-
-        <div className="grid gap-8">
-          {PATENTS.map((patent, idx) => (
-            <motion.div
+        <div className="mt-8 space-y-8">
+          {/* Patent Filed — AloeCharge */}
+          {PATENTS.map((patent) => (
+            <motion.article
+              id="patent-aloecharge"
               key={patent.id}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="glass p-8 md:p-12 rounded-[40px] border border-blue-500/10 relative group"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+              className="bp-card-layered grid lg:grid-cols-12"
             >
-              <div className="flex flex-col lg:flex-row gap-12">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="px-4 py-1.5 bg-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-[0.2em] rounded-full border border-blue-500/20">
-                      {patent.status}
+              <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-7 lg:p-10">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="bp-badge-accent">{patent.status}</span>
+                    <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-ink-soft">
+                      Energy Systems
                     </span>
-                    <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
                   </div>
-                  
-                  <h4 className="text-4xl md:text-5xl font-heading font-bold mb-6 text-white group-hover:text-blue-400 transition-colors">
+
+                  <h3 className="mt-5 font-display text-3xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[2.3rem]">
                     {patent.title}
-                  </h4>
-                  
-                  <p className="text-xl text-white/60 mb-8 leading-relaxed max-w-2xl">
+                  </h3>
+
+                  <p className="mt-4 max-w-[58ch] text-base leading-[1.8] text-ink-soft">
                     {patent.description}
                   </p>
-
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    <div className="glass p-6 rounded-2xl border border-white/5">
-                      <div className="flex items-center gap-3 mb-3">
-                        <Zap className="text-blue-400" size={20} />
-                        <span className="text-xs font-bold uppercase tracking-widest text-white/30">Technical Innovation</span>
-                      </div>
-                      <p className="text-white/70 text-sm">Bio-electrochemical cell optimization</p>
-                    </div>
-                    <div className="glass p-6 rounded-2xl border border-white/5">
-                      <div className="flex items-center gap-3 mb-3">
-                        <Activity className="text-purple-400" size={20} />
-                        <span className="text-xs font-bold uppercase tracking-widest text-white/30">Key Metric</span>
-                      </div>
-                      <p className="text-white/70 text-sm">{patent.impact}</p>
-                    </div>
-                  </div>
                 </div>
 
-                <div className="lg:w-1/3 flex items-center justify-center">
-                  <div className="relative w-48 h-48">
-                    <motion.div 
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                      className="absolute inset-0 border border-dashed border-blue-500/20 rounded-full"
-                    />
-                    <div className="absolute inset-4 glass rounded-full flex items-center justify-center border border-white/10 shadow-[0_0_30px_rgba(37,99,235,0.2)]">
-                      <FileText size={64} className="text-blue-500" />
-                    </div>
-                    <div className="absolute -top-4 -right-4 w-12 h-12 glass rounded-2xl flex items-center justify-center border border-white/10">
-                      <Sparkles className="text-yellow-400" size={20} />
-                    </div>
+                <dl className="mt-8 grid gap-6 border-t-4 border-ink pt-6 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-muted">
+                      Innovation
+                    </dt>
+                    <dd className="mt-1.5 text-sm font-bold text-ink">
+                      Bio-electrochemical cell optimization
+                    </dd>
                   </div>
-                </div>
+                  <div>
+                    <dt className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-muted">
+                      Outcome
+                    </dt>
+                    <dd className="mt-1.5 text-sm font-bold text-ink">
+                      {patent.impact}
+                    </dd>
+                  </div>
+                </dl>
               </div>
-            </motion.div>
+
+              {/* Blueprint Cell Schematic */}
+              <figure className="bp-mini-grid flex flex-col justify-between border-t-4 border-ink p-6 lg:col-span-5 lg:border-t-0 lg:border-l-4">
+                <div className="flex items-center justify-between border-b-2 border-ink pb-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
+                  <span>FIG A — Bio-Electrochemical Cell</span>
+                  <span className="tabular-nums text-accent">+15% η</span>
+                </div>
+
+                <svg
+                  viewBox="0 0 360 190"
+                  className="my-6 h-auto w-full"
+                  role="img"
+                  aria-label="Schematic diagram of the AloeCharge bio-electrochemical cell showing anode, organic electrolyte chamber, cathode, and 15 percent efficiency improvement."
+                >
+                  {/* External circuit */}
+                  <path d="M 88 64 L 88 26 L 272 26 L 272 64" fill="none" stroke="#1F2736" strokeWidth="3" />
+                  <rect x="140" y="10" width="80" height="32" fill="#D63A35" stroke="#1F2736" strokeWidth="3" />
+                  <text x="180" y="31" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="800">
+                    +15% η
+                  </text>
+
+                  {/* Vessel */}
+                  <rect x="44" y="64" width="272" height="98" fill="#F7F1EB" stroke="#1F2736" strokeWidth="3" />
+                  <rect x="54" y="88" width="252" height="64" fill="#E8DDD3" stroke="#1F2736" strokeWidth="2" />
+
+                  {/* Anode */}
+                  <rect x="76" y="54" width="24" height="86" fill="#1F2736" />
+                  <text x="88" y="182" textAnchor="middle" fill="#1F2736" fontSize="10.5" fontWeight="800">
+                    ANODE (−)
+                  </text>
+
+                  {/* Ion transfer */}
+                  <line x1="118" y1="114" x2="236" y2="114" stroke="#D63A35" strokeWidth="3" strokeDasharray="6 4" />
+                  <polygon points="236,108 248,114 236,120" fill="#D63A35" />
+                  <line x1="118" y1="134" x2="236" y2="134" stroke="#1F2736" strokeWidth="2" strokeDasharray="5 4" />
+                  <polygon points="236,129 246,134 236,139" fill="#1F2736" />
+
+                  <text x="180" y="104" textAnchor="middle" fill="#1F2736" fontSize="10" fontWeight="800">
+                    ORGANIC ELECTROLYTE
+                  </text>
+
+                  {/* Cathode */}
+                  <rect x="260" y="54" width="24" height="86" fill="#D63A35" stroke="#1F2736" strokeWidth="2" />
+                  <text x="272" y="182" textAnchor="middle" fill="#1F2736" fontSize="10.5" fontWeight="800">
+                    CATHODE (+)
+                  </text>
+                </svg>
+
+                <figcaption className="border-t-2 border-ink pt-2 text-[11px] font-bold text-ink-soft">
+                  Sustainable energy generation using organic matter.
+                </figcaption>
+              </figure>
+            </motion.article>
+          ))}
+
+          {/* Published Research Paper — IEEE Xplore */}
+          {RESEARCH_PAPERS.map((paper) => (
+            <motion.article
+              id="paper-trust-risk"
+              key={paper.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+              className="bp-card-layered grid lg:grid-cols-12"
+            >
+              <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-7 lg:p-10">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="bp-badge-ink">{paper.status}</span>
+                    <span translate="no" className="bp-badge-accent">{paper.venue}</span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-3xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[2.2rem]">
+                    {paper.title}
+                  </h3>
+
+                  <p className="mt-4 max-w-[58ch] text-base leading-[1.8] text-ink-soft">
+                    {paper.description}
+                  </p>
+
+                  <ul className="mt-6 flex flex-wrap gap-2" aria-label="Methods used">
+                    {paper.methods.map((method) => (
+                      <li key={method} translate="no" className="bp-tag">
+                        {method}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <dl className="mt-8 grid gap-6 border-t-4 border-ink pt-6 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-muted">
+                      Venue
+                    </dt>
+                    <dd translate="no" className="mt-1.5 text-sm font-bold text-ink">
+                      {paper.venue}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-muted">
+                      Application
+                    </dt>
+                    <dd className="mt-1.5 text-sm font-bold text-ink">
+                      {paper.application}
+                    </dd>
+                  </div>
+                </dl>
+
+                {paper.link ? (
+                  <div className="mt-7">
+                    <a
+                      href={paper.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bp-btn-secondary"
+                    >
+                      <span>View on {paper.venue}</span>
+                      <ArrowUpRight size={15} strokeWidth={2.5} aria-hidden="true" />
+                    </a>
+                  </div>
+                ) : null}
+              </div>
+
+              {/* Blueprint Architecture Diagram — Multi-Modal Trust-Risk Fusion */}
+              <figure className="bp-mini-grid flex flex-col justify-between border-t-4 border-ink p-6 lg:col-span-5 lg:border-t-0 lg:border-l-4">
+                <div className="flex items-center justify-between border-b-2 border-ink pb-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
+                  <span>FIG B — Fusion Architecture</span>
+                  <span translate="no" className="text-accent">IEEE</span>
+                </div>
+
+                <svg
+                  viewBox="0 0 360 204"
+                  className="my-6 h-auto w-full"
+                  role="img"
+                  aria-label="Architecture diagram of the multi-modal trust-risk fusion framework combining SBERT, stylometry, and GraphSAGE into a fusion layer for detecting AI-generated plagiarism and citation manipulation."
+                >
+                  {/* Inputs */}
+                  <rect x="8" y="16" width="104" height="44" fill="#F7F1EB" stroke="#1F2736" strokeWidth="3" />
+                  <text x="60" y="36" textAnchor="middle" fill="#1F2736" fontSize="11" fontWeight="800">SBERT</text>
+                  <text x="60" y="50" textAnchor="middle" fill="#445166" fontSize="8.5" fontWeight="700">SEMANTICS</text>
+
+                  <rect x="8" y="80" width="104" height="44" fill="#E8DDD3" stroke="#1F2736" strokeWidth="3" />
+                  <text x="60" y="100" textAnchor="middle" fill="#1F2736" fontSize="10.5" fontWeight="800">STYLOMETRY</text>
+                  <text x="60" y="114" textAnchor="middle" fill="#445166" fontSize="8.5" fontWeight="700">WRITING SIGNAL</text>
+
+                  <rect x="8" y="144" width="104" height="44" fill="#F7F1EB" stroke="#1F2736" strokeWidth="3" />
+                  <text x="60" y="164" textAnchor="middle" fill="#1F2736" fontSize="10.5" fontWeight="800">GRAPHSAGE</text>
+                  <text x="60" y="178" textAnchor="middle" fill="#445166" fontSize="8.5" fontWeight="700">CITATION GRAPH</text>
+
+                  {/* Connectors */}
+                  <path d="M 112 38 L 134 38 L 134 92 L 152 92" fill="none" stroke="#1F2736" strokeWidth="3" />
+                  <line x1="112" y1="102" x2="152" y2="102" stroke="#D63A35" strokeWidth="3" />
+                  <path d="M 112 166 L 134 166 L 134 112 L 152 112" fill="none" stroke="#1F2736" strokeWidth="3" />
+
+                  {/* Fusion core */}
+                  <rect x="152" y="64" width="94" height="76" fill="#1F2736" />
+                  <text x="199" y="96" textAnchor="middle" fill="#F7F1EB" fontSize="10.5" fontWeight="800">TRUST-RISK</text>
+                  <text x="199" y="112" textAnchor="middle" fill="#E86A65" fontSize="10.5" fontWeight="800">FUSION</text>
+
+                  {/* Output lines */}
+                  <path d="M 246 92 L 260 92 L 260 64 L 274 64" fill="none" stroke="#1F2736" strokeWidth="3" />
+                  <path d="M 246 112 L 260 112 L 260 140 L 274 140" fill="none" stroke="#1F2736" strokeWidth="3" />
+
+                  {/* Outputs */}
+                  <rect x="274" y="38" width="78" height="52" fill="#F7F1EB" stroke="#1F2736" strokeWidth="3" />
+                  <text x="313" y="60" textAnchor="middle" fill="#D63A35" fontSize="9.5" fontWeight="800">AI</text>
+                  <text x="313" y="74" textAnchor="middle" fill="#1F2736" fontSize="8.5" fontWeight="800">PLAGIARISM</text>
+
+                  <rect x="274" y="114" width="78" height="52" fill="#F7F1EB" stroke="#1F2736" strokeWidth="3" />
+                  <text x="313" y="136" textAnchor="middle" fill="#D63A35" fontSize="9.5" fontWeight="800">CITATION</text>
+                  <text x="313" y="150" textAnchor="middle" fill="#1F2736" fontSize="8" fontWeight="800">MANIPULATION</text>
+                </svg>
+
+                <figcaption className="border-t-2 border-ink pt-2 text-[11px] font-bold text-ink-soft">
+                  Combining semantic, stylistic, and citation graph signals.
+                </figcaption>
+              </figure>
+            </motion.article>
           ))}
         </div>
       </div>

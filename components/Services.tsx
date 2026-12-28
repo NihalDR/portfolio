@@ -1,77 +1,120 @@
-
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Cpu, BarChart3, Globe, PenTool } from 'lucide-react';
+import { ArrowUpRight, Code2, Github, Linkedin } from 'lucide-react';
+import { PERSONAL_INFO } from '../constants/data';
 
-const SERVICES = [
+const CAPABILITIES = [
   {
-    title: "AI Solutions",
-    description: "Developing robust ML models, GenAI applications, and automation systems tailored for efficiency.",
-    icon: Cpu,
-    color: "blue"
+    title: 'AI & ML engineering',
+    description:
+      'Building practical machine learning models, computer vision pipelines, and generative AI applications with Python and modern APIs.',
   },
   {
-    title: "Data Analysis",
-    description: "Extracting actionable insights through advanced statistical methods and powerful visualizations.",
-    icon: BarChart3,
-    color: "purple"
+    title: 'Data analysis',
+    description:
+      'Extracting clear decisions from structured and unstructured datasets using statistical methods, Pandas, Power BI, and Tableau.',
   },
   {
-    title: "Full Stack Development",
-    description: "Building scalable, high-performance web applications with modern technology stacks.",
-    icon: Globe,
-    color: "cyan"
+    title: 'Full-stack web apps',
+    description:
+      'Designing and shipping responsive React, TypeScript, Node.js, FastAPI, and Supabase applications built for clarity and speed.',
   },
   {
-    title: "UI/UX Design",
-    description: "Crafting intuitive and futuristic interfaces focusing on premium user experiences.",
-    icon: PenTool,
-    color: "orange"
-  }
+    title: 'Interface & product design',
+    description:
+      'Translating technical workflows into approachable, accessible user interfaces that emphasize readability over decoration.',
+  },
+];
+
+const PROFILES = [
+  {
+    name: 'GitHub',
+    handle: 'github.com/NihalDR',
+    detail: 'Open-source contributions, ML pipelines, and full-stack repositories.',
+    url: PERSONAL_INFO.socials.github,
+    icon: Github,
+  },
+  {
+    name: 'LinkedIn',
+    handle: 'linkedin.com/in/nihaldr77',
+    detail: 'Experience history, Google Summer of Code updates, and direct messages.',
+    url: PERSONAL_INFO.socials.linkedin,
+    icon: Linkedin,
+  },
+  {
+    name: 'LeetCode',
+    handle: 'leetcode.com/u/nihaldr77',
+    detail: 'Algorithmic problem solving and competitive programming practice.',
+    url: PERSONAL_INFO.socials.leetcode,
+    icon: Code2,
+  },
 ];
 
 const Services: React.FC = () => {
   return (
-    <section id="services" className="py-10 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div>
-            <h2 className="text-blue-500 font-heading font-medium tracking-widest uppercase mb-4">
-              Offerings
-            </h2>
-            <h3 className="text-4xl md:text-5xl font-heading font-bold">
-              Premium <span className="text-blue-400">Digital</span> Services
-            </h3>
-          </div>
-          <p className="max-w-md text-white/50">
-            Transforming complex challenges into elegant, efficient, and data-driven digital experiences.
+    <section id="services" className="py-12 md:py-20">
+      <div className="mx-auto max-w-editorial px-4 sm:px-6">
+        <div className="max-w-xl">
+          <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl">
+            How I contribute
+          </h2>
+          <p className="mt-2.5 text-base leading-relaxed text-muted">
+            Areas where I collaborate on internships, research, and product engineering.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES.map((service, idx) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative p-8 glass rounded-[32px] border border-white/5 overflow-hidden hover:border-blue-500/30 transition-all"
-            >
-              {/* Hover background glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              
-              <div className="relative z-10">
-                <div className="w-14 h-14 bg-white/5 flex items-center justify-center rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-500">
-                  <service.icon className="text-white/70 group-hover:text-blue-400" />
-                </div>
-                <h4 className="text-xl font-heading font-bold mb-4">{service.title}</h4>
-                <p className="text-white/40 text-sm leading-relaxed group-hover:text-white/60 transition-colors">
-                  {service.description}
-                </p>
-              </div>
-            </motion.div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CAPABILITIES.map((item) => (
+            <div key={item.title} className="glass-tile glass-rim p-5 sm:p-6">
+              <h3 className="font-display text-base font-bold tracking-[-0.01em] text-ink">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {item.description}
+              </p>
+            </div>
           ))}
+        </div>
+
+        <div className="mt-14">
+          <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">
+            Code &amp; profiles
+          </h3>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {PROFILES.map((profile) => {
+              const Icon = profile.icon;
+              return (
+                <a
+                  key={profile.name}
+                  href={profile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-tile glass-tile-interactive glass-rim group flex flex-col justify-between p-5 sm:p-6"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="inline-flex items-center gap-2.5 text-ink">
+                      <span className="glass-pill inline-flex h-9 w-9 items-center justify-center text-accent">
+                        <Icon size={17} strokeWidth={1.9} />
+                      </span>
+                      <span className="font-display text-base font-bold">
+                        {profile.name}
+                      </span>
+                    </div>
+                    <ArrowUpRight
+                      size={16}
+                      strokeWidth={1.9}
+                      className="text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
+                    />
+                  </div>
+                  <p className="mt-3.5 text-sm leading-relaxed text-muted">
+                    {profile.detail}
+                  </p>
+                  <span className="mt-4 font-mono text-xs text-faint">
+                    {profile.handle}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
