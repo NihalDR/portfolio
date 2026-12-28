@@ -209,7 +209,7 @@ const Contact: React.FC = () => {
                       value={formState.name}
                       onChange={handleChange}
                       autoComplete="name"
-                      placeholder="Alex Rivera…"
+                      placeholder="name"
                       required
                       className="bp-input-dark"
                     />
@@ -231,7 +231,7 @@ const Contact: React.FC = () => {
                       value={formState.email}
                       onChange={handleChange}
                       autoComplete="email"
-                      placeholder="alex@example.com…"
+                      placeholder="name@example.com…"
                       required
                       className="bp-input-dark"
                     />
